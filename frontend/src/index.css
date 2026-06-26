@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* CSS Custom Properties (Design Tokens)                                      */
+/* ────────────────────────────────────────────────────────────────────────── */
+:root {
+  --color-bg:        #030712;
+  --color-surface:   #0A0F1E;
+  --color-card:      #0D1424;
+  --color-violet:    #7C3AED;
+  --color-violet-hi: #8B5CF6;
+  --color-cyan:      #06B6D4;
+  --color-emerald:   #10B981;
+  --color-amber:     #F59E0B;
+  --color-rose:      #F43F5E;
+
+  --glass-bg:        rgba(255, 255, 255, 0.04);
+  --glass-bg-hi:     rgba(255, 255, 255, 0.07);
+  --glass-border:    rgba(255, 255, 255, 0.08);
+  --glass-border-hi: rgba(255, 255, 255, 0.15);
+
+  --blur-sm:  8px;
+  --blur-md:  20px;
+  --blur-lg:  40px;
+
+  --radius-card: 1rem;
+  --radius-lg:   1.25rem;
+  --radius-xl:   1.5rem;
+
+  --shadow-glass:    0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  --shadow-glow:     0 0 30px rgba(124,58,237,0.35), 0 0 60px rgba(124,58,237,0.15);
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Base Reset                                                                 */
+/* ────────────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: rgba(124, 58, 237, 0.35);
+  color: #fff;
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Custom Scrollbar                                                            */
+/* ────────────────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.3);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.5);
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Glassmorphism Utilities                                                     */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+/* Base glass card */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Elevated glass */
+@utility glass-hi {
+  background: var(--glass-bg-hi);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border-hi);
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+/* Input glass */
+@utility glass-input {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.2s ease, background 0.2s ease;
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(124, 58, 237, 0.50);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  }
+}
+
+/* Gradient text */
+@utility gradient-text {
+  background: linear-gradient(135deg, #A78BFA 0%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Violet gradient text */
+@utility gradient-text-violet {
+  background: linear-gradient(135deg, #C4B5FD 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow ring */
+@utility glow-ring {
+  box-shadow: 0 0 0 1px rgba(124,58,237,0.4), 0 0 20px rgba(124,58,237,0.25);
+}
+
+/* Shimmer animation overlay */
+@utility shimmer-overlay {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2.5s infinite;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Component Utilities (backward compat + new)                                */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+@utility card {
+  @apply rounded-2xl border bg-cp-card p-5 shadow-glass;
+  border-color: var(--glass-border);
+}
+
+@utility btn-primary {
+  @apply flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white
+         transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer;
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+  box-shadow: 0 4px 16px rgba(124,58,237,0.30), inset 0 1px 0 rgba(255,255,255,0.10);
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    box-shadow: 0 6px 24px rgba(124,58,237,0.45), inset 0 1px 0 rgba(255,255,255,0.15);
+    transform: translateY(-1px);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@utility btn-ghost {
+  @apply flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium
+         transition-all duration-200 cursor-pointer;
+  color: rgba(255,255,255,0.55);
+  border-color: var(--glass-border);
+  background: transparent;
+
+  &:hover {
+    color: rgba(255,255,255,0.85);
+    border-color: rgba(124,58,237,0.40);
+    background: rgba(124,58,237,0.07);
+  }
+}
+
+@utility input {
+  @apply rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all duration-200;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  color: rgba(255,255,255,0.85);
+
+  &::placeholder {
+    color: rgba(255,255,255,0.20);
+  }
+  &:focus {
+    border-color: rgba(124,58,237,0.50);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Noise texture overlay (optional premium feel)                              */
+/* ────────────────────────────────────────────────────────────────────────── */
+@utility noise {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 0;
+  }
+}
